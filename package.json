@@ -1,0 +1,28 @@
+{
+  "name": "trybakaiti",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:client": "node scripts/build-client.mjs",
+    "dev": "npm run build:client && wrangler dev",
+    "deploy": "npm run build:client && wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply trybakaiti-ticketing-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply trybakaiti-ticketing-db --remote",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build:client && vitest run"
+  },
+  "dependencies": {
+    "hono": "^4.7.10",
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261127.1",
+    "@types/qrcode": "^1.5.5",
+    "esbuild": "^0.25.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3",
+    "wrangler": "^4.14.1"
+  }
+}
