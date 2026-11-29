@@ -1,0 +1,27 @@
+name = "trybakaiti"
+main = "src/index.tsx"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "trybakaiti-ticketing-db"
+database_id = "ad8f32e0-3259-47a8-b4bc-e5730c73311f"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "trybakaiti-media"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+PUBLIC_HOST = "trybakaiti.in"
+ADMIN_HOST = "admin.trybakaiti.in"
+DEV_SHOW_OTP = "false"
+ALLOW_DEMO_UPI_VERIFY = "false"
