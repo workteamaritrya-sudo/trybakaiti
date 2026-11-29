@@ -1,6 +1,6 @@
 export interface Env {
   DB: D1Database;
-  BUCKET: R2Bucket;
+  BUCKET?: R2Bucket;
   ASSETS?: Fetcher;
   PUBLIC_HOST: string;
   ADMIN_HOST: string;

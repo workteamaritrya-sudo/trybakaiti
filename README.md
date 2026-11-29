@@ -1,6 +1,6 @@
 # TryBakaiti
 
-High-scale, mobile-first Indian event ticketing platform built for **Cloudflare Workers** (`[assets]`), **Cloudflare D1 (SQLite)**, and **Cloudflare R2**.
+High-scale, mobile-first Indian event ticketing platform built for **Cloudflare Workers** (`[assets]`) and **Cloudflare D1 (SQLite)**. Event posters use public HTTPS image URLs or the built-in default poster; no object-storage bucket is required.
 
 ## Architecture & Routing
 
@@ -15,7 +15,7 @@ Hostname-based separation in `src/index.tsx`:
 2. **Organizer Admin Portal (`admin.trybakaiti.in`)**
    - `/login` — Passwordless 6-digit Email OTP login (`src/lib/auth.ts`).
    - `/dashboard` — Organizer metrics (events, tickets sold, gross revenue, live check-ins).
-   - `/create` — 60-second single-page event creator with Cloudflare R2 poster upload (`/api/admin/upload` + `/media/*`), dynamic ticket tiers, and Organizer UPI ID.
+   - `/create` — 60-second single-page event creator with optional public HTTPS poster URL, dynamic ticket tiers, and Organizer UPI ID.
    - `/event/[id]/attendees` — Real-time searchable attendee table, UTR approval, Crew PIN management, and 1-click CSV export.
    - `/scan/[eventId]` — Mobile camera QR gate scanner (`BarcodeDetector` + `jsQR` fallback) with Crew PIN unlock, sub-200ms atomic D1 check-in, and full-screen GREEN/RED flash + audio/haptic feedback.
 
@@ -42,7 +42,7 @@ Migration `0003_accounts.sql` adds customer and host password credentials; `0004
 
 ## Production Deployment (Cloudflare)
 
-1. Create D1 database and R2 bucket, then update `database_id` in `wrangler.toml`:
+1. Create the D1 database and update `database_id` in `wrangler.toml`:
    ```bash
    npx wrangler d1 create trybakaiti-ticketing-db
    npx wrangler r2 bucket create trybakaiti-media

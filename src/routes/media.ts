@@ -102,6 +102,7 @@ mediaRoutes.get('/*', async (c) => {
     return c.notFound();
   }
 
+  if (!c.env.BUCKET) return c.notFound();
   const obj = await c.env.BUCKET.get(key);
   if (!obj) {
     return c.notFound();

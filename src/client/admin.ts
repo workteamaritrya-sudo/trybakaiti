@@ -119,32 +119,14 @@
 
   // --- 60-Second Event Creator ---
   const createForm = document.getElementById('tb-create-event-form') as HTMLFormElement | null;
-  const posterInput = document.getElementById('evtPosterFile') as HTMLInputElement | null;
-  const posterUrlHidden = document.getElementById('evtPosterUrl') as HTMLInputElement | null;
+  const posterUrlInput = document.getElementById('evtPosterUrl') as HTMLInputElement | null;
   const posterPreview = document.getElementById('tb-poster-preview') as HTMLImageElement | null;
-  const uploadStatus = document.getElementById('tb-upload-status');
   const tiersContainer = document.getElementById('tb-tiers-container');
   const addTierBtn = document.getElementById('tb-add-tier-btn');
 
-  if (posterInput && posterUrlHidden && posterPreview && uploadStatus) {
-    posterInput.addEventListener('change', async () => {
-      const file = posterInput.files?.[0];
-      if (!file) return;
-      uploadStatus.textContent = 'Uploading to R2...';
-      const fd = new FormData();
-      fd.append('poster', file);
-      try {
-        const res = await fetch('/api/admin/upload', { method: 'POST', body: fd });
-        const data = (await res.json()) as { url?: string; error?: string };
-        if (!res.ok || !data.url) throw new Error(data.error || 'Upload failed');
-        posterUrlHidden.value = data.url;
-        posterPreview.src = data.url;
-        uploadStatus.textContent = 'Uploaded ✓';
-        uploadStatus.className = 'pill pill-ok';
-      } catch (err) {
-        uploadStatus.textContent = err instanceof Error ? err.message : 'Upload error';
-        uploadStatus.className = 'pill pill-danger';
-      }
+  if (posterUrlInput && posterPreview) {
+    posterUrlInput.addEventListener('input', () => {
+      posterPreview.src = posterUrlInput.value.trim() || '/media/preset/default-night.svg';
     });
   }
 

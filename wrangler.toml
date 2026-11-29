@@ -13,10 +13,6 @@ database_name = "trybakaiti-ticketing-db"
 database_id = "ad8f32e0-3259-47a8-b4bc-e5730c73311f"
 migrations_dir = "migrations"
 
-[[r2_buckets]]
-binding = "BUCKET"
-bucket_name = "trybakaiti-media"
-
 [triggers]
 crons = ["*/5 * * * *"]
 

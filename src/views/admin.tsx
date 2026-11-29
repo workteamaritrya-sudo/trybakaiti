@@ -208,12 +208,19 @@ export function AdminCreateEventPage(props: { organizer: Organizer }) {
           </div>
 
           <div class="field">
-            <label class="label" for="evtPosterFile">Event Poster (uploads to Cloudflare R2)</label>
+            <label class="label" for="evtPosterUrl">Event poster image URL (optional)</label>
             <div style="display:flex;gap:10px;align-items:center;">
-              <input id="evtPosterFile" type="file" accept="image/png,image/jpeg,image/webp" class="input" style="padding:9px;" />
-              <span id="tb-upload-status" class="pill" style="white-space:nowrap;">Optional</span>
+              <input
+                id="evtPosterUrl"
+                name="poster_url"
+                type="url"
+                class="input"
+                placeholder="https://example.com/poster.jpg"
+                value="/media/preset/default-night.svg"
+                style="padding:9px;"
+              />
             </div>
-            <input id="evtPosterUrl" name="poster_url" type="hidden" value="/media/preset/default-night.svg" />
+            <small class="muted">Use a public HTTPS image link. Leave blank to use the TryBakaiti default poster.</small>
             <img
               id="tb-poster-preview"
               src="/media/preset/default-night.svg"

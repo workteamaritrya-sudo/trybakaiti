@@ -131,6 +131,10 @@ adminApiRoutes.post('/admin/upload', async (c) => {
   const sess = await getAuthenticatedOrganizer(c);
   if (!sess) return c.json({ error: 'Unauthorized' }, 401);
 
+  if (!c.env.BUCKET) {
+    return c.json({ error: 'File uploads are disabled. Use a public HTTPS poster URL instead.' }, 503);
+  }
+
   const formData = await c.req.formData();
   const file = formData.get('poster');
   if (!(file instanceof File)) {
@@ -193,6 +197,9 @@ adminApiRoutes.post('/admin/events', async (c) => {
   }
   if (!isValidUpiId(upiId)) {
     return c.json({ error: 'Enter a valid Organizer UPI ID (e.g. name@okicici).' }, 400);
+  }
+  if (posterUrl && !posterUrl.startsWith('/media/preset/') && !/^https:\/\//i.test(posterUrl)) {
+    return c.json({ error: 'Poster URL must start with https:// or use a built-in preset.' }, 400);
   }
 
   const rawTiers = Array.isArray(body.tiers) ? body.tiers : [];
